@@ -1,0 +1,12 @@
+[workspace]
+members = [
+    "programs/last-slot-perps"
+]
+resolver = "2"
+
+[workspace.metadata.anchor]
+[workspace.metadata.anchor.workspace]
+members = ["programs/last-slot-perps"]
+
+[profile.release]
+overflow-checks = true

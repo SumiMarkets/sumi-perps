@@ -1,0 +1,31 @@
+[toolchain]
+anchor_version = "0.32.1"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+last_slot_perps = "GQ6AnPc2m1FYc74QnxXFjGazCsmMjeTDLMhj5UWZc9SY"
+
+[programs.devnet]
+last_slot_perps = "GQ6AnPc2m1FYc74QnxXFjGazCsmMjeTDLMhj5UWZc9SY"
+
+[programs.mainnet]
+last_slot_perps = "GQ6AnPc2m1FYc74QnxXFjGazCsmMjeTDLMhj5UWZc9SY"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "npm run test:program"
+
+[test]
+startup_wait = 12000
+
+[test.validator]
+bind_address = "127.0.0.1"
