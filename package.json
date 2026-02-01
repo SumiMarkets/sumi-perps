@@ -1,0 +1,29 @@
+{
+  "name": "sumi-perps",
+  "version": "0.1.0",
+  "description": "Last-slot perps primitive for Solana memecoin markets",
+  "type": "module",
+  "private": false,
+  "workspaces": [
+    "sdk",
+    "cli"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "NO_DNA=1 anchor test",
+    "test:program": "echo \"Program integration tests require a local Solana validator; run anchor test in a validator environment.\"",
+    "lint": "npm run lint --workspaces --if-present",
+    "proof:render-mainnet": "node scripts/proof/render-mainnet-proof.mjs",
+    "test:public": "node scripts/validation/check-public-surfaces.mjs"
+  },
+  "devDependencies": {
+    "@coral-xyz/anchor": "^0.32.0",
+    "@solana/kit": "^2.1.0",
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@solana/kit": "^2.1.0"
+  }
+}
