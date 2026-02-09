@@ -1,0 +1,1152 @@
+{
+  "address": "GQ6AnPc2m1FYc74QnxXFjGazCsmMjeTDLMhj5UWZc9SY",
+  "metadata": {
+    "name": "last_slot_perps",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Last-slot perps primitive for Solana memecoin markets"
+  },
+  "instructions": [
+    {
+      "name": "close_proof_accounts",
+      "docs": [
+        "Closes the proof-run accounts after a sealed lifecycle, returning their",
+        "rent to the risk slab authority. This keeps short-lived proof anchors",
+        "cheap to unwind after launch."
+      ],
+      "discriminator": [
+        72,
+        216,
+        140,
+        174,
+        173,
+        122,
+        120,
+        122
+      ],
+      "accounts": [
+        {
+          "name": "risk_slab",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  105,
+                  115,
+                  107,
+                  95,
+                  115,
+                  108,
+                  97,
+                  98
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab.market_id",
+                "account": "RiskSlab"
+              }
+            ]
+          }
+        },
+        {
+          "name": "funding_tape",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  117,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103,
+                  95,
+                  116,
+                  97,
+                  112,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab"
+              }
+            ]
+          }
+        },
+        {
+          "name": "insurance_balance",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  110,
+                  115,
+                  117,
+                  114,
+                  97,
+                  110,
+                  99,
+                  101,
+                  95,
+                  98,
+                  97,
+                  108,
+                  97,
+                  110,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab"
+              }
+            ]
+          }
+        },
+        {
+          "name": "margin_window",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  103,
+                  105,
+                  110,
+                  95,
+                  119,
+                  105,
+                  110,
+                  100,
+                  111,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab"
+              },
+              {
+                "kind": "account",
+                "path": "margin_window.owner",
+                "account": "MarginWindow"
+              }
+            ]
+          }
+        },
+        {
+          "name": "settlement_trace",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  116,
+                  116,
+                  108,
+                  101,
+                  109,
+                  101,
+                  110,
+                  116,
+                  95,
+                  116,
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab"
+              },
+              {
+                "kind": "account",
+                "path": "margin_window"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "risk_slab"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_slab",
+      "docs": [
+        "Initialises a fixed-slot risk slab, funding tape, and insurance balance",
+        "for a launch-token market. Caller becomes the market authority."
+      ],
+      "discriminator": [
+        106,
+        58,
+        164,
+        185,
+        108,
+        191,
+        160,
+        17
+      ],
+      "accounts": [
+        {
+          "name": "risk_slab",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  105,
+                  115,
+                  107,
+                  95,
+                  115,
+                  108,
+                  97,
+                  98
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "params.market_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "funding_tape",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  117,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103,
+                  95,
+                  116,
+                  97,
+                  112,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab"
+              }
+            ]
+          }
+        },
+        {
+          "name": "insurance_balance",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  110,
+                  115,
+                  117,
+                  114,
+                  97,
+                  110,
+                  99,
+                  101,
+                  95,
+                  98,
+                  97,
+                  108,
+                  97,
+                  110,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "InitSlabParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "mark_funding",
+      "docs": [
+        "Appends a funding mark to the slab's funding tape. Called by keepers",
+        "after each oracle update."
+      ],
+      "discriminator": [
+        72,
+        186,
+        162,
+        87,
+        94,
+        206,
+        203,
+        11
+      ],
+      "accounts": [
+        {
+          "name": "risk_slab",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  105,
+                  115,
+                  107,
+                  95,
+                  115,
+                  108,
+                  97,
+                  98
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab.market_id",
+                "account": "RiskSlab"
+              }
+            ]
+          }
+        },
+        {
+          "name": "funding_tape",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  117,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103,
+                  95,
+                  116,
+                  97,
+                  112,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab"
+              }
+            ]
+          }
+        },
+        {
+          "name": "keeper",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "MarkFundingParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "open_window",
+      "docs": [
+        "Opens a new margin window (position) inside an active risk slab.",
+        "Each owner may hold one margin window per slab."
+      ],
+      "discriminator": [
+        51,
+        40,
+        53,
+        181,
+        170,
+        43,
+        128,
+        168
+      ],
+      "accounts": [
+        {
+          "name": "risk_slab",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  105,
+                  115,
+                  107,
+                  95,
+                  115,
+                  108,
+                  97,
+                  98
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab.market_id",
+                "account": "RiskSlab"
+              }
+            ]
+          }
+        },
+        {
+          "name": "margin_window",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  103,
+                  105,
+                  110,
+                  95,
+                  119,
+                  105,
+                  110,
+                  100,
+                  111,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "OpenWindowParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "route_cover",
+      "docs": [
+        "Routes collected fees and settlement residue into the insurance balance.",
+        "Called by the protocol fee collector."
+      ],
+      "discriminator": [
+        92,
+        244,
+        21,
+        188,
+        124,
+        8,
+        135,
+        216
+      ],
+      "accounts": [
+        {
+          "name": "risk_slab",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  105,
+                  115,
+                  107,
+                  95,
+                  115,
+                  108,
+                  97,
+                  98
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab.market_id",
+                "account": "RiskSlab"
+              }
+            ]
+          }
+        },
+        {
+          "name": "insurance_balance",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  110,
+                  115,
+                  117,
+                  114,
+                  97,
+                  110,
+                  99,
+                  101,
+                  95,
+                  98,
+                  97,
+                  108,
+                  97,
+                  110,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab"
+              }
+            ]
+          }
+        },
+        {
+          "name": "keeper",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "RouteCoverParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "seal_window",
+      "docs": [
+        "Seals an individual margin window, writes a SettlementTrace with a",
+        "deterministic lifecycle hash, and increments the slab settlement cursor."
+      ],
+      "discriminator": [
+        98,
+        229,
+        160,
+        43,
+        167,
+        17,
+        175,
+        195
+      ],
+      "accounts": [
+        {
+          "name": "risk_slab",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  105,
+                  115,
+                  107,
+                  95,
+                  115,
+                  108,
+                  97,
+                  98
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab.market_id",
+                "account": "RiskSlab"
+              }
+            ]
+          }
+        },
+        {
+          "name": "margin_window",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  103,
+                  105,
+                  110,
+                  95,
+                  119,
+                  105,
+                  110,
+                  100,
+                  111,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab"
+              },
+              {
+                "kind": "account",
+                "path": "margin_window.owner",
+                "account": "MarginWindow"
+              }
+            ]
+          }
+        },
+        {
+          "name": "settlement_trace",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  116,
+                  116,
+                  108,
+                  101,
+                  109,
+                  101,
+                  110,
+                  116,
+                  95,
+                  116,
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "risk_slab"
+              },
+              {
+                "kind": "account",
+                "path": "margin_window"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "SealWindowParams"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "FundingTape",
+      "discriminator": [
+        19,
+        80,
+        248,
+        206,
+        121,
+        235,
+        217,
+        95
+      ]
+    },
+    {
+      "name": "InsuranceBalance",
+      "discriminator": [
+        158,
+        116,
+        107,
+        228,
+        1,
+        99,
+        175,
+        49
+      ]
+    },
+    {
+      "name": "MarginWindow",
+      "discriminator": [
+        225,
+        149,
+        16,
+        174,
+        245,
+        8,
+        226,
+        35
+      ]
+    },
+    {
+      "name": "RiskSlab",
+      "discriminator": [
+        0,
+        199,
+        30,
+        236,
+        96,
+        186,
+        43,
+        30
+      ]
+    },
+    {
+      "name": "SettlementTrace",
+      "discriminator": [
+        24,
+        95,
+        30,
+        115,
+        166,
+        134,
+        108,
+        89
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow in settlement calculation"
+    }
+  ],
+  "types": [
+    {
+      "name": "FundingTape",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "latest_mark",
+            "type": "i64"
+          },
+          {
+            "name": "cumulative_funding",
+            "type": "i128"
+          },
+          {
+            "name": "mark_count",
+            "type": "u32"
+          },
+          {
+            "name": "last_update_slot",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitSlabParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "base_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "collateral_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "oracle_adapter",
+            "type": "pubkey"
+          },
+          {
+            "name": "end_slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InsuranceBalance",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "fee_balance",
+            "type": "u64"
+          },
+          {
+            "name": "residue_balance",
+            "type": "u64"
+          },
+          {
+            "name": "cover_routed",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarginWindow",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "WindowSide"
+              }
+            }
+          },
+          {
+            "name": "collateral_amount",
+            "type": "u64"
+          },
+          {
+            "name": "size",
+            "type": "u64"
+          },
+          {
+            "name": "entry_mark",
+            "type": "i64"
+          },
+          {
+            "name": "funding_index",
+            "type": "i64"
+          },
+          {
+            "name": "liquidation_band",
+            "type": "u64"
+          },
+          {
+            "name": "sealed",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarkFundingParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "new_mark",
+            "type": "i64"
+          },
+          {
+            "name": "new_cumulative_funding",
+            "type": "i128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarketStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Sealed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OpenWindowParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "WindowSide"
+              }
+            }
+          },
+          {
+            "name": "collateral_amount",
+            "type": "u64"
+          },
+          {
+            "name": "size",
+            "type": "u64"
+          },
+          {
+            "name": "entry_mark",
+            "type": "i64"
+          },
+          {
+            "name": "funding_index",
+            "type": "i64"
+          },
+          {
+            "name": "liquidation_band",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RiskSlab",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "base_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "collateral_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "oracle_adapter",
+            "type": "pubkey"
+          },
+          {
+            "name": "start_slot",
+            "type": "u64"
+          },
+          {
+            "name": "end_slot",
+            "type": "u64"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "MarketStatus"
+              }
+            }
+          },
+          {
+            "name": "settlement_cursor",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RouteCoverParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "fee_amount",
+            "type": "u64"
+          },
+          {
+            "name": "residue_amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SealWindowParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "final_mark",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SettlementTrace",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "final_mark",
+            "type": "i64"
+          },
+          {
+            "name": "sealed_slot",
+            "type": "u64"
+          },
+          {
+            "name": "windows_sealed",
+            "type": "u32"
+          },
+          {
+            "name": "lifecycle_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WindowSide",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Long"
+          },
+          {
+            "name": "Short"
+          }
+        ]
+      }
+    }
+  ]
+}
