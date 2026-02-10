@@ -1,0 +1,23 @@
+{
+  "name": "@sumi-perps/cli",
+  "version": "0.1.0",
+  "description": "CLI for interacting with the Sumi Perps last-slot perps protocol",
+  "type": "module",
+  "bin": {
+    "sumi-perps": "./src/main.ts"
+  },
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "build": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sumi-perps/sdk": "*",
+    "@solana/kit": "^2.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  }
+}
