@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sumi Perps Mainnet Proof Anchor",
+  "type": "object",
+  "required": ["project", "network", "status", "repo", "program", "trace"],
+  "properties": {
+    "project": { "const": "Sumi Perps" },
+    "pattern": { "type": "string" },
+    "network": { "const": "Solana mainnet" },
+    "status": { "enum": ["operator_execution_required", "published"] },
+    "repo": { "type": "object" },
+    "program": { "type": "object" },
+    "token": { "type": "object" },
+    "trace": { "type": "object" },
+    "publication": { "type": "object" }
+  }
+}

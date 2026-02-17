@@ -1,0 +1,78 @@
+{
+  "$schema": "./mainnet-proof-anchor.schema.json",
+  "project": "Sumi Perps",
+  "pattern": "protocol/lifecycle anchor",
+  "network": "Solana mainnet",
+  "status": "published",
+  "repo": {
+    "url": "https://github.com/SumiMarkets/sumi-perps",
+    "commit": "3ec1f30",
+    "idlPath": "idl/last_slot_perps.json"
+  },
+  "program": {
+    "programId": "GQ6AnPc2m1FYc74QnxXFjGazCsmMjeTDLMhj5UWZc9SY",
+    "upgradeAuthority": "3vNvnTqEfnqUm8ygvHKqaP1bjkdfCHMwsRztr3pqGU1E",
+    "idlHash": "6d084a6d7b4811f5ea608dd369ba51a69f89f44e8a3d3c869b83455c45c787c4",
+    "binaryHash": "ddf7c2a14669f6d845d4c865c1d8c35cd852e993ee53c2c3e32155d1f2ef9b3c",
+    "explorerUrl": "https://solscan.io/account/GQ6AnPc2m1FYc74QnxXFjGazCsmMjeTDLMhj5UWZc9SY",
+    "programDataAddress": "6GF6pNZBaSy2VHjU9GYqHDFr4RhxR9PzYHJsX3LcWAYN",
+    "lastDeployedSlot": 419520428,
+    "dataLengthBytes": 326976,
+    "rentBalanceSol": "2.27695704"
+  },
+  "token": {
+    "mint": null,
+    "launchpad": null,
+    "pumpfunUrl": null,
+    "solscanUrl": null,
+    "dexscreenerUrl": null,
+    "birdeyeUrl": null
+  },
+  "trace": {
+    "marketLabel": "Sumi Perps mainnet proof slab",
+    "riskSlab": "GigkW5X5aWmavjSci1rDcPTr5gdebdFnDCsRfBv8Nfh3",
+    "fundingTape": "GV9qtJV4eUDyF2K1bUYkmfxJDWgiVAGFbV6Bu6MHHUEx",
+    "insuranceBalance": "3Tee1hTUYbM9hAKf9GGmLy1w93ENRNw8nJBd7zHgGNA2",
+    "marginWindow": "3cPQYxwRumXxc6XKiV1QaPovswCXFSVtQLxNAuNpqHL1",
+    "settlementTrace": "EFmqG734MyduYfHWNg9ettYzHnK2XqAzUNd2MTyUZn5u",
+    "lifecycleHash": "ac9c3a3de04860f4c45d161e41f0daaeedbab8846aa5b164b86eea5371e290a3",
+    "endSlot": 419621225,
+    "transactions": [
+      {
+        "step": "init_slab",
+        "signature": "28oF4vEog5bASJcv95TrhLGXecQCLSQp4T7GfPhvU1DThL7jPkSfpVdqrjwW54bb6pJY2aaoqPi6TEBqUjTbCnew",
+        "explorerUrl": "https://solscan.io/tx/28oF4vEog5bASJcv95TrhLGXecQCLSQp4T7GfPhvU1DThL7jPkSfpVdqrjwW54bb6pJY2aaoqPi6TEBqUjTbCnew"
+      },
+      {
+        "step": "open_window",
+        "signature": "2DkQGP3sciiMH45vt8HhTiZpi8tBcitA2iNLNiht3ERfLEtmeranqZC8SaccBBq1hn3R6q6AMvAfNZKZV9KzGvsP",
+        "explorerUrl": "https://solscan.io/tx/2DkQGP3sciiMH45vt8HhTiZpi8tBcitA2iNLNiht3ERfLEtmeranqZC8SaccBBq1hn3R6q6AMvAfNZKZV9KzGvsP"
+      },
+      {
+        "step": "mark_funding",
+        "signature": "4LpVoNU4BTTHtLcwDQg9LCTVrrJzoYPYiWQVLCuxarngrkfTUgMCHkaWJMsRHZrF6rh5LaoxquZCqn4WAYTvXF7n",
+        "explorerUrl": "https://solscan.io/tx/4LpVoNU4BTTHtLcwDQg9LCTVrrJzoYPYiWQVLCuxarngrkfTUgMCHkaWJMsRHZrF6rh5LaoxquZCqn4WAYTvXF7n"
+      },
+      {
+        "step": "route_cover",
+        "signature": "3cowmsijMurGH31R8zQLM7cwm4P71y8enfnGJALMfq78RR5666j76ZBYfnpnNMmoFSPuQQU7XtHG2XNf7cQQmhzH",
+        "explorerUrl": "https://solscan.io/tx/3cowmsijMurGH31R8zQLM7cwm4P71y8enfnGJALMfq78RR5666j76ZBYfnpnNMmoFSPuQQU7XtHG2XNf7cQQmhzH"
+      },
+      {
+        "step": "seal_window",
+        "signature": "2KsunYY3RkxpBGM3haYvCuxcU83jQAhPnLwA4jwh6ehLjhhKgrBBhKCRUDBnbq8XdjTG5xk6g26f6oviSE889gfX",
+        "explorerUrl": "https://solscan.io/tx/2KsunYY3RkxpBGM3haYvCuxcU83jQAhPnLwA4jwh6ehLjhhKgrBBhKCRUDBnbq8XdjTG5xk6g26f6oviSE889gfX"
+      }
+    ],
+    "marketId": "7a9dba69564a55b90b0a7efe0053f621186a17def075e47998081047f44b7417",
+    "sealedSlot": 419521254,
+    "windowsSealed": 1,
+    "finalMark": 100020000,
+    "proofAccountRentSol": "0.00732192"
+  },
+  "publication": {
+    "status": "published",
+    "programRemainsLive": true,
+    "programCloseout": "deferred until launch completion"
+  }
+}
