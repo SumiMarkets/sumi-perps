@@ -1,0 +1,27 @@
+# Module review notes
+
+Internal manual review evidence for the public engine repo. This is not a third-party audit.
+
+## `programs/last-slot-perps/src/lib.rs`
+- Owns the Anchor entrypoint surface.
+- Trust boundary: exported instructions must match IDL and SDK builders.
+- Validation path: Anchor build context, program tests, IDL review.
+- Out of scope: terminal UI and off-chain order routing.
+
+## `programs/last-slot-perps/src/math/*`
+- Owns funding and settlement arithmetic.
+- Trust boundary: deterministic window close/seal behavior.
+- Validation path: `tests/program/funding.ts` and `tests/program/settlement.ts`.
+- Out of scope: external market-data distribution.
+
+## `sdk/src/*`
+- Owns TypeScript client account and instruction helpers.
+- Trust boundary: generated/public instruction payloads must match IDL.
+- Validation path: TypeScript build and examples.
+- Out of scope: wallet custody and final terminal UX.
+
+## `cli/src/main.ts`
+- Owns command-line inspection and helper flows.
+- Trust boundary: user-supplied RPC/program arguments are explicit.
+- Validation path: TypeScript build.
+- Out of scope: production deployment automation.
