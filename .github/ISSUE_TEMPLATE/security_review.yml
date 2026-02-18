@@ -1,0 +1,16 @@
+name: Security review note
+description: Track manual review of a protocol or proof boundary.
+title: "review: "
+labels: [security-review]
+body:
+  - type: textarea
+    id: modules
+    attributes:
+      label: Modules reviewed
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes:
+      label: Review notes
+      description: Summarize trust boundary, failure modes, and validation path.
+    validations: { required: true }

@@ -1,0 +1,17 @@
+name: Bug report
+description: Report a reproducible issue in the public protocol engine repo.
+title: "bug: "
+labels: [bug, triage]
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options: [Anchor program, IDL, SDK, CLI, examples, docs, proof artifacts]
+    validations: { required: true }
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Include commands and expected/actual behavior. Do not include secrets.
+    validations: { required: true }
