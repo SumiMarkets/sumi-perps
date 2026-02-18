@@ -1,0 +1,10 @@
+title = "Sumi public repo gitleaks config"
+[allowlist]
+description = "Public Solana program IDs, IDL addresses, and proof hashes are expected in this protocol repo."
+regexes = [
+  '''[1-9A-HJ-NP-Za-km-z]{32,44}'''
+]
+paths = [
+  '''idl/.*\.json''',
+  '''docs/proof/.*\.json'''
+]
