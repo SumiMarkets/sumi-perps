@@ -53,3 +53,4 @@ pub enum ErrorCode {
     #[msg("Arithmetic overflow in settlement calculation")]
     MathOverflow,
 }
+// settlement review: deterministic close window note 2026-02-20-1
