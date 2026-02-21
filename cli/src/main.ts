@@ -362,3 +362,4 @@ try {
   console.error("Error:", String(error));
   process.exit(1);
 }
+// cli review: explicit operator input note 2026-02-21-4
