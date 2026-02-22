@@ -137,3 +137,4 @@ group("last-slot-perps settlement", async () => {
     assert.ok(account.value, "margin window should still exist after sealing");
   });
 });
+// test review: settlement trace note 2026-02-22-7
