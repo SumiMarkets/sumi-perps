@@ -161,3 +161,4 @@ group("last-slot-perps lifecycle", async () => {
     await assertProgramAccountExists(rpc, settlementTrace, "settlement trace account should exist");
   });
 });
+// test review: lifecycle fixture note 2026-02-22-5
