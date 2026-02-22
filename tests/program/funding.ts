@@ -122,3 +122,4 @@ group("last-slot-perps funding tape", async () => {
     assert.ok(thrown, "duplicate slot mark_funding should fail");
   });
 });
+// test review: funding tape note 2026-02-22-6
