@@ -67,3 +67,4 @@ console.log("Side: Long");
 console.log("Collateral:", collateralAmount.toString(), "lamports");
 console.log("Size:", size.toString());
 console.log("Entry mark:", entryMark.toString());
+// example review: window open note 2026-02-23-9
