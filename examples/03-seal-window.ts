@@ -149,3 +149,4 @@ console.log("Final mark:", finalMark.toString());
 
 console.log("\n=== Lifecycle complete ===");
 console.log("PnL direction: Long entered at", entryMark.toString(), "→ final", finalMark.toString());
+// example review: window seal note 2026-02-24-10
