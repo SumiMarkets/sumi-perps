@@ -25,3 +25,4 @@ Internal manual review evidence for the public engine repo. This is not a third-
 - Trust boundary: user-supplied RPC/program arguments are explicit.
 - Validation path: TypeScript build.
 - Out of scope: production deployment automation.
+- module review: boundary check note 2026-02-26-14
