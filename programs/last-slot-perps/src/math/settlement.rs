@@ -54,3 +54,4 @@ pub enum ErrorCode {
     MathOverflow,
 }
 // settlement review: deterministic close window note 2026-02-20-1
+// settlement review: deterministic close window note 2026-02-27-17
