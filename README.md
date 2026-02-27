@@ -88,3 +88,5 @@ Lifecycle transactions:
 5. [seal_window](https://solscan.io/tx/2KsunYY3RkxpBGM3haYvCuxcU83jQAhPnLwA4jwh6ehLjhhKgrBBhKCRUDBnbq8XdjTG5xk6g26f6oviSE889gfX)
 
 <!-- SUMI_PROOF_ANCHOR_END -->
+
+<!-- public engine note 2026-02-27-15 -->
