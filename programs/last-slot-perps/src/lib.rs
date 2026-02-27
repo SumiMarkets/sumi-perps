@@ -66,3 +66,4 @@ pub mod last_slot_perps {
         instructions::seal_window::handle_seal_window(context, params)
     }
 }
+// public engine review: fixed-window boundary note 2026-02-27-16
