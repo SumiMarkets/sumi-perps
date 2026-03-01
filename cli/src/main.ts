@@ -363,3 +363,4 @@ try {
   process.exit(1);
 }
 // cli review: explicit operator input note 2026-02-21-4
+// cli review: explicit operator input note 2026-03-01-20
