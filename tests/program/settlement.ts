@@ -138,3 +138,4 @@ group("last-slot-perps settlement", async () => {
   });
 });
 // test review: settlement trace note 2026-02-22-7
+// test review: settlement trace note 2026-03-02-23
