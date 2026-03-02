@@ -60,3 +60,4 @@ console.log("Authority:", authority.address);
 console.log("Oracle adapter:", oracleAdapter.address);
 console.log("End slot:", params.endSlot.toString());
 // example review: slab init note 2026-02-23-8
+// example review: slab init note 2026-03-02-24
