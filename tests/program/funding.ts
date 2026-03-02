@@ -123,3 +123,4 @@ group("last-slot-perps funding tape", async () => {
   });
 });
 // test review: funding tape note 2026-02-22-6
+// test review: funding tape note 2026-03-02-22
