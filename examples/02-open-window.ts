@@ -68,3 +68,4 @@ console.log("Collateral:", collateralAmount.toString(), "lamports");
 console.log("Size:", size.toString());
 console.log("Entry mark:", entryMark.toString());
 // example review: window open note 2026-02-23-9
+// example review: window open note 2026-03-03-25
