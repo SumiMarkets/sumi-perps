@@ -79,3 +79,4 @@ fs.writeFileSync(generatedProofPath, JSON.stringify(proof, null, 2) + '\n')
 
 console.log('Rendered mainnet proof anchor into README.md and docs/proof/proof-anchor.generated.json')
 // proof review: repo-local render note 2026-02-25-11
+// proof review: repo-local render note 2026-03-03-27
