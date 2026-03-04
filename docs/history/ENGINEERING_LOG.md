@@ -2,3 +2,4 @@
 
 Selected public-engine preparation notes for Sumi Perps. Entries track repo-local protocol, SDK, CLI, proof, and documentation work.
 - public review: engine boundary note 2026-02-26-13
+- public review: engine boundary note 2026-03-04-29
