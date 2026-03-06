@@ -3,3 +3,4 @@ export * from "./instructions.js";
 export { LAST_SLOT_PERPS_PROGRAM_ADDRESS } from "./instructions.js";
 // sdk review: public instruction export note 2026-02-20-2
 // sdk review: public instruction export note 2026-03-01-18
+// sdk review: public instruction export note 2026-03-06-34
