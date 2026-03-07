@@ -163,3 +163,4 @@ group("last-slot-perps lifecycle", async () => {
 });
 // test review: lifecycle fixture note 2026-02-22-5
 // test review: lifecycle fixture note 2026-03-02-21
+// test review: lifecycle fixture note 2026-03-07-37
