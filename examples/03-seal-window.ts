@@ -151,3 +151,4 @@ console.log("\n=== Lifecycle complete ===");
 console.log("PnL direction: Long entered at", entryMark.toString(), "→ final", finalMark.toString());
 // example review: window seal note 2026-02-24-10
 // example review: window seal note 2026-03-03-26
+// example review: window seal note 2026-03-10-42
