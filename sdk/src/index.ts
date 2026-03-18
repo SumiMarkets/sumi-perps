@@ -5,3 +5,4 @@ export { LAST_SLOT_PERPS_PROGRAM_ADDRESS } from "./instructions.js";
 // sdk review: public instruction export note 2026-03-01-18
 // sdk review: public instruction export note 2026-03-06-34
 // sdk review: public instruction export note 2026-03-13-50
+// sdk review: public instruction export note 2026-03-18-66
