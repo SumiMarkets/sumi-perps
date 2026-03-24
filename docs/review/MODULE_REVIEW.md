@@ -29,3 +29,4 @@ Internal manual review evidence for the public engine repo. This is not a third-
 - module review: boundary check note 2026-03-05-30
 - module review: boundary check note 2026-03-11-46
 - module review: boundary check note 2026-03-17-62
+- module review: boundary check note 2026-03-24-78
