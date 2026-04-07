@@ -369,3 +369,4 @@ try {
 // cli review: explicit operator input note 2026-03-19-68
 // cli review: explicit operator input note 2026-03-25-84
 // cli review: explicit operator input note 2026-04-01-100
+// cli review: explicit operator input note 2026-04-07-116
