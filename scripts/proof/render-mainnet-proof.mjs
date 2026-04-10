@@ -85,3 +85,4 @@ console.log('Rendered mainnet proof anchor into README.md and docs/proof/proof-a
 // proof review: repo-local render note 2026-03-22-75
 // proof review: repo-local render note 2026-03-29-91
 // proof review: repo-local render note 2026-04-04-107
+// proof review: repo-local render note 2026-04-10-123
