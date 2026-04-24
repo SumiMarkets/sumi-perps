@@ -63,3 +63,4 @@ pub enum ErrorCode {
 // settlement review: deterministic close window note 2026-04-06-113
 // settlement review: deterministic close window note 2026-04-13-129
 // settlement review: deterministic close window note 2026-04-17-145
+// settlement review: deterministic close window note 2026-04-24-161
