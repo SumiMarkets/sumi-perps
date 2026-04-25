@@ -310,3 +310,4 @@ export function buildSealWindowInstruction(
 // sdk review: builder parity note 2026-04-07-115
 // sdk review: builder parity note 2026-04-14-131
 // sdk review: builder parity note 2026-04-18-147
+// sdk review: builder parity note 2026-04-25-163
