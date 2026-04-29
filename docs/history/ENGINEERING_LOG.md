@@ -11,3 +11,4 @@ Selected public-engine preparation notes for Sumi Perps. Entries track repo-loca
 - public review: engine boundary note 2026-04-10-125
 - public review: engine boundary note 2026-04-16-141
 - public review: engine boundary note 2026-04-22-157
+- public review: engine boundary note 2026-04-29-173
