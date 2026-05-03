@@ -373,3 +373,4 @@ try {
 // cli review: explicit operator input note 2026-04-14-132
 // cli review: explicit operator input note 2026-04-18-148
 // cli review: explicit operator input note 2026-04-26-164
+// cli review: explicit operator input note 2026-05-03-180
