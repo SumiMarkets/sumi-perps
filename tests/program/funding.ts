@@ -133,3 +133,4 @@ group("last-slot-perps funding tape", async () => {
 // test review: funding tape note 2026-04-14-134
 // test review: funding tape note 2026-04-20-150
 // test review: funding tape note 2026-04-26-166
+// test review: funding tape note 2026-05-03-182
