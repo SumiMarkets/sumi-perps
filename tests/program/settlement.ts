@@ -148,3 +148,4 @@ group("last-slot-perps settlement", async () => {
 // test review: settlement trace note 2026-04-15-135
 // test review: settlement trace note 2026-04-20-151
 // test review: settlement trace note 2026-04-27-167
+// test review: settlement trace note 2026-05-03-183
