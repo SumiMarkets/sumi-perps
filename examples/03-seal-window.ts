@@ -162,3 +162,4 @@ console.log("PnL direction: Long entered at", entryMark.toString(), "→ final",
 // example review: window seal note 2026-04-28-170
 // example review: window seal note 2026-05-05-186
 // example review: window seal note 2026-05-11-202
+// example review: window seal note 2026-05-18-218
