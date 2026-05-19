@@ -3,7 +3,6 @@
 **Fixed-window perps protocol on Solana**
 
 [![CI](https://github.com/SumiMarkets/sumi-perps/actions/workflows/ci.yml/badge.svg)](https://github.com/SumiMarkets/sumi-perps/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/SumiMarkets/sumi-perps?include_prereleases&label=release)](https://github.com/SumiMarkets/sumi-perps/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Solana](https://img.shields.io/badge/Solana-mainnet-14F195)
 ![Anchor](https://img.shields.io/badge/Anchor-program-512DA8)
