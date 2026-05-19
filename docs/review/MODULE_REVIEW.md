@@ -1,6 +1,6 @@
 # Module review notes
 
-Internal manual review evidence for the public engine repo. This is not a third-party audit.
+Manual review evidence for the public engine repo, focused on inspectable module boundaries, validation paths, and fixed-window perps behavior.
 
 ## `programs/last-slot-perps/src/lib.rs`
 - Owns the Anchor entrypoint surface.
