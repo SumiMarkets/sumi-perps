@@ -2,19 +2,22 @@
 
 This directory is the publication lane for the Sumi Perps mainnet proof anchor.
 
-Sumi proof target:
+The proof package connects the public program, Anchor IDL, lifecycle accounts, and transaction trace into one repo-local review surface.
+
+Proof contents:
 
 1. Mainnet program anchor.
-2. Token CA / launchpad links once real.
-3. One tiny mainnet lifecycle trace: `init_slab → open_window → mark_funding → route_cover → seal_window`.
-4. Public site + README proof block linking program ID, lifecycle signatures, settlement trace, lifecycle hash, and repo commit.
+2. Anchor IDL hash.
+3. Lifecycle trace: `init_slab → open_window → mark_funding → route_cover → seal_window`.
+4. Risk slab, funding tape, insurance balance, margin window, and settlement trace accounts.
+5. README proof block rendered from `mainnet-proof-anchor.json`.
 
-`mainnet-proof-anchor.json` records the program anchor, lifecycle trace, source commit, and artifact hashes. The program remains live through launch completion.
+`mainnet-proof-anchor.json` records the program anchor, lifecycle trace, source commit, and artifact hashes.
 
-To refresh README/site proof surfaces after future proof updates, run:
+Refresh README proof surfaces after proof updates:
 
 ```bash
 node scripts/proof/render-mainnet-proof.mjs
 ```
 
-The renderer refuses to publish if required proof fields are still missing.
+The renderer publishes only when every required proof field is present.

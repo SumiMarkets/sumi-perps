@@ -1,44 +1,118 @@
 # Sumi Perps
 
-Sumi Perps is a fixed-window perps protocol on Solana. Leverage windows end on purpose: markets open, run through explicit slot bounds, and seal at a last slot.
+**Fixed-window perps protocol on Solana**
 
-This repository is the public engine artifact: Anchor program, IDL, TypeScript SDK, CLI, examples, deterministic tests, proof documents, and readiness notes. The final trading terminal and launch wrapper are separate surfaces and are not included here.
+[![CI](https://github.com/SumiMarkets/sumi-perps/actions/workflows/ci.yml/badge.svg)](https://github.com/SumiMarkets/sumi-perps/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/SumiMarkets/sumi-perps?include_prereleases&label=release)](https://github.com/SumiMarkets/sumi-perps/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Solana](https://img.shields.io/badge/Solana-mainnet-14F195)
+![Anchor](https://img.shields.io/badge/Anchor-program-512DA8)
+![TypeScript](https://img.shields.io/badge/TypeScript-SDK%20%2B%20CLI-3178C6)
+![Proof](https://img.shields.io/badge/proof-anchor%20published-111827)
 
-## Public program surface
+Sumi Perps is the base fixed-window perps layer for bounded Solana markets. Markets define their close boundary up front, run through an explicit slot window, then seal at the last slot.
 
-- Program ID: `GQ6AnPc2m1FYc74QnxXFjGazCsmMjeTDLMhj5UWZc9SY`
-- Anchor program: `programs/last-slot-perps`
-- IDL: `idl/last_slot_perps.json`
-- SDK: `sdk/src`
-- CLI: `cli/src`
-- Tests: `tests/program`
-- Proof anchor: `docs/proof/mainnet-proof-anchor.json`
+This repository contains the base fixed-window perps engine, SDK, CLI, tests, and proof surfaces for builders.
 
-## Why fixed-window perps
+## What builders can inspect
 
-Sumi is built around explicit close/seal windows for Solana token markets. The repo is designed so integrators can inspect the account model, instruction builders, settlement math, proof artifacts, and reproducible tests without relying on a polished website source tree.
+| Feature | Status | Evidence |
+| --- | --- | --- |
+| Fixed-window markets | Stable | [`programs/last-slot-perps`](programs/last-slot-perps) + [`tests/program/lifecycle.ts`](tests/program/lifecycle.ts) |
+| Last-slot sealing | Stable | [`docs/settlement.md`](docs/settlement.md) + [`tests/program/settlement.ts`](tests/program/settlement.ts) |
+| Funding tape | Stable | [`programs/last-slot-perps/src/state/funding_tape.rs`](programs/last-slot-perps/src/state/funding_tape.rs) + [`tests/program/funding.ts`](tests/program/funding.ts) |
+| Insurance balance | Stable | [`docs/insurance.md`](docs/insurance.md) + [`programs/last-slot-perps/src/state/insurance_balance.rs`](programs/last-slot-perps/src/state/insurance_balance.rs) |
+| TypeScript SDK | Available | [`sdk/src`](sdk/src) |
+| Operator/developer CLI | Beta | [`cli/src/main.ts`](cli/src/main.ts) |
+| Mainnet proof anchor | Published | [`docs/proof/mainnet-proof-anchor.json`](docs/proof/mainnet-proof-anchor.json) |
+| Base perps layer infra | Next expansion | Developer-facing surfaces for teams building bounded perps markets |
 
-Sumi is a new alternate perps engine, not a Percolator clone/fork and not a Hyperliquid wrapper.
+## Protocol shape
+
+```mermaid
+flowchart LR
+  Developer[Developer / market operator]
+  SDK[TypeScript SDK / CLI]
+  Window[Margin window PDA]
+  Slab[Risk slab]
+  Funding[Funding tape]
+  Insurance[Insurance balance]
+  Settlement[Settlement trace]
+  Proof[Proof anchor]
+
+  Developer --> SDK
+  SDK --> Window
+  Window --> Slab
+  Slab --> Funding
+  Funding --> Insurance
+  Insurance --> Settlement
+  Settlement --> Proof
+```
+
+A Sumi market revolves around a **risk slab**, a bounded **margin window**, an append-only **funding tape**, an **insurance balance**, and a sealed **settlement trace**. The proof anchor ties the public program, IDL hash, lifecycle accounts, and mainnet transaction trace together for source-level review.
 
 ## Quick start
+
+Install and validate the public engine surfaces:
 
 ```bash
 npm install
 npm run build
-npm run test:program
+npm run test:public
 npm run proof:render-mainnet
 ```
 
-## Repository map
+Run local validator-backed program tests when a Solana validator is available:
 
-- `programs/last-slot-perps/**` — Anchor program source.
-- `idl/last_slot_perps.json` — public IDL.
-- `sdk/src/**` — TypeScript SDK account/instruction helpers.
-- `cli/src/**` — CLI helpers for inspection and command flows.
-- `examples/**` — public use flows.
-- `tests/program/**` — deterministic lifecycle, funding, and settlement tests.
-- `docs/proof/**` — proof anchor, schema, and renderer instructions.
-- `docs/review/**` — module and security review notes.
+```bash
+npm run test:program
+```
+
+## SDK and CLI entry points
+
+Build with the SDK from `sdk/src`:
+
+```ts
+import {
+  LAST_SLOT_PERPS_PROGRAM_ADDRESS,
+  buildOpenWindowInstruction,
+  buildSealWindowInstruction,
+} from "@sumi-perps/sdk";
+```
+
+Use the CLI package for operator and developer flows:
+
+```bash
+npm --workspace @sumi-perps/cli run start -- --help
+```
+
+See [`examples/`](examples) for slab initialization, window opening, and last-slot sealing flows.
+
+## Public product tree
+
+```text
+programs/last-slot-perps/   Anchor program
+idl/                        Anchor IDL
+sdk/                        TypeScript SDK
+cli/                        operator/developer CLI
+examples/                   integration examples
+tests/program/              deterministic lifecycle/funding/settlement tests
+docs/proof/                 mainnet proof anchor + schema
+scripts/proof/              proof renderer
+.github/workflows/          CI/release checks
+```
+
+## Verifiable surfaces
+
+| Surface | Value |
+| --- | --- |
+| Program ID | [`GQ6AnPc2m1FYc74QnxXFjGazCsmMjeTDLMhj5UWZc9SY`](https://solscan.io/account/GQ6AnPc2m1FYc74QnxXFjGazCsmMjeTDLMhj5UWZc9SY) |
+| IDL | [`idl/last_slot_perps.json`](idl/last_slot_perps.json) |
+| Proof anchor | [`docs/proof/mainnet-proof-anchor.json`](docs/proof/mainnet-proof-anchor.json) |
+| Proof schema | [`docs/proof/mainnet-proof-anchor.schema.json`](docs/proof/mainnet-proof-anchor.schema.json) |
+| Proof renderer | [`scripts/proof/render-mainnet-proof.mjs`](scripts/proof/render-mainnet-proof.mjs) |
+| Public validation | `npm run build` + `npm run test:public` + `npm run proof:render-mainnet` |
+| Releases | [`v0.1.0-prep` through `v0.4.0-rc.1`](https://github.com/SumiMarkets/sumi-perps/releases) |
 
 ## Documentation
 
@@ -52,6 +126,17 @@ npm run proof:render-mainnet
 - [Module review](docs/review/MODULE_REVIEW.md)
 - [Security review](docs/review/SECURITY_REVIEW.md)
 - [Release process](docs/RELEASE_PROCESS.md)
+
+## Program links
+
+- Solscan program: [`GQ6AnPc2m1FYc74QnxXFjGazCsmMjeTDLMhj5UWZc9SY`](https://solscan.io/account/GQ6AnPc2m1FYc74QnxXFjGazCsmMjeTDLMhj5UWZc9SY)
+- Proof docs: [`docs/proof/README.md`](docs/proof/README.md)
+- Module review: [`docs/review/MODULE_REVIEW.md`](docs/review/MODULE_REVIEW.md)
+- Security policy: [`SECURITY.md`](SECURITY.md)
+
+## Next expansion
+
+Sumi is building the base fixed-window perps layer that other developers can build markets on. The next repo-facing expansion is developer-facing infra: market creation interfaces, SDK/CLI guardrails, and integration docs for teams building bounded perps markets.
 
 ## Security
 
@@ -88,31 +173,3 @@ Lifecycle transactions:
 5. [seal_window](https://solscan.io/tx/2KsunYY3RkxpBGM3haYvCuxcU83jQAhPnLwA4jwh6ehLjhhKgrBBhKCRUDBnbq8XdjTG5xk6g26f6oviSE889gfX)
 
 <!-- SUMI_PROOF_ANCHOR_END -->
-
-<!-- public engine note 2026-02-27-15 -->
-
-<!-- public engine note 2026-03-05-31 -->
-
-<!-- public engine note 2026-03-11-47 -->
-
-<!-- public engine note 2026-03-17-63 -->
-
-<!-- public engine note 2026-03-24-79 -->
-
-<!-- public engine note 2026-03-31-95 -->
-
-<!-- public engine note 2026-04-06-111 -->
-
-<!-- public engine note 2026-04-11-127 -->
-
-<!-- public engine note 2026-04-17-143 -->
-
-<!-- public engine note 2026-04-23-159 -->
-
-<!-- public engine note 2026-05-01-175 -->
-
-<!-- public engine note 2026-05-06-191 -->
-
-<!-- public engine note 2026-05-13-207 -->
-
-<!-- public engine note 2026-05-19-223 -->
