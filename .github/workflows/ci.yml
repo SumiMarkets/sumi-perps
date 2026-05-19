@@ -15,8 +15,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install
-      - run: npm run lint --if-present
       - run: npm run build
+      - run: npm run lint --if-present
       - run: npm run test:public
       - run: npm run proof:render-mainnet
 # ci review: public surface check note 2026-02-25-12
