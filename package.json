@@ -18,12 +18,12 @@
   },
   "devDependencies": {
     "@coral-xyz/anchor": "^0.32.0",
-    "@solana/kit": "^2.1.0",
+    "@solana/kit": "^7.0.0",
     "@types/node": "^20.0.0",
     "tsx": "^4.7.0",
     "typescript": "^5.4.0"
   },
   "dependencies": {
-    "@solana/kit": "^2.1.0"
+    "@solana/kit": "^7.0.0"
   }
 }

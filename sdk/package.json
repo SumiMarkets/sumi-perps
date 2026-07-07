@@ -17,7 +17,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@solana/kit": "^2.1.0"
+    "@solana/kit": "^7.0.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
