@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@sumi-perps/sdk": "*",
-    "@solana/kit": "^2.1.0"
+    "@solana/kit": "^7.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
